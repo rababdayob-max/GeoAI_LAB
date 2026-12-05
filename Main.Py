@@ -16,7 +16,7 @@ st.set_page_config(
 # Sidebar Navigation
 with st.sidebar:
     st.image(
-        str(BASE_DIR / "Src" / "favicon.ico.jpg"),
+        str(BASE_DIR / "favicon.ico.jpg"),
         width=120
     )
     st.title("GeoAI Lab")
