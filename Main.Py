@@ -4,7 +4,7 @@ import rasterio
 from rasterio.io import MemoryFile
 
 # Project paths
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "Data" / "Sentinel_2"
 
 # Page configuration
