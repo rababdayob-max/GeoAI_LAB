@@ -142,29 +142,20 @@ st.divider()
 
 st.header("📡 Satellite Data")
 
-# Check data folder
-if not DATA_DIR.exists():
-
-    st.error(f"Data folder not found: {DATA_DIR}")
-
-else:
-
+# Check if data folder exists, otherwise skip this section
+if DATA_DIR.exists():
     files = sorted(
         list(DATA_DIR.glob("*.tif")) +
         list(DATA_DIR.glob("*.tiff"))
     )
 
     if not files:
-
         st.warning("No TIFF files found.")
-
     else:
-
         st.success(
             f"{len(files)} satellite images detected."
         )
         # Dashboard Statistics
-
         total_bands = 0
 
         for file in files:
@@ -172,7 +163,6 @@ else:
                 total_bands += src.count
 
         st.divider()
-
         st.subheader("📊 GeoAI Dashboard")
 
         col1, col2, col3, col4 = st.columns(4)
@@ -180,9 +170,10 @@ else:
         with col1:
             with st.container(border=True):
                 st.metric("Satellite Images", len(files))
-                with col2:
-                 with st.container(border=True):
-                  st.metric("Spectral Bands", total_bands)
+
+        with col2:
+            with st.container(border=True):
+                st.metric("Spectral Bands", total_bands)
 
         with col3:
             with st.container(border=True):
@@ -195,23 +186,16 @@ else:
         st.divider()
 
         for file in files:
-
             with st.expander(file.name):
-
                 try:
-
                     with rasterio.open(file) as src:
-
                         st.write("Width:", src.width)
                         st.write("Height:", src.height)
                         st.write("Bands:", src.count)
                         st.write("CRS:", str(src.crs))
                         st.write("Resolution:", src.res)
-
                 except Exception as e:
-
                     st.error(f"Could not read image: {e}")
 
 st.divider()
-
 st.caption("GeoAI Lab | Research Prototype")
