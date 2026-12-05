@@ -15,10 +15,10 @@ st.set_page_config(
 )
 # Sidebar Navigation
 with st.sidebar:
-    st.image(
-        str(BASE_DIR / "favicon.ico.jpg"),
-        width=120
-    )
+    ICON_PATH = BASE_DIR / "favicon.ico.jpg"
+
+if ICON_PATH.exists():
+    st.image(str(ICON_PATH), width=120)
     st.title("GeoAI Lab")
     st.caption("Geospatial AI Platform")
     st.divider()
